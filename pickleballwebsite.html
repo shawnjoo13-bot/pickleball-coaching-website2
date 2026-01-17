@@ -1,0 +1,218 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function PickleballCoachingSite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Hero */}
+      <section className="bg-green-600 text-white py-24 px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-5xl mx-auto text-center"
+        >
+          <h1 className="text-5xl font-bold mb-6">Elevate Your Pickleball Game</h1>
+          <p className="text-xl mb-8">
+            Private and group pickleball coaching for all skill levels.
+          </p>
+          <div className="relative inline-block">
+            <details className="group">
+              <summary className="list-none">
+                <Button className="text-lg px-8 py-6 rounded-2xl">Book a Lesson</Button>
+              </summary>
+              <div className="absolute left-1/2 -translate-x-1/2 mt-4 w-56 bg-white rounded-2xl shadow-lg overflow-hidden z-10">
+                <a
+                  href="https://calendly.com/shawnjoo13/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-6 py-4 text-gray-800 hover:bg-gray-100"
+                >
+                  30 Minute Session
+                </a>
+                <a
+                  href="#"
+                  className="block px-6 py-4 text-gray-800 hover:bg-gray-100"
+                >
+                  1 Hour Session
+                </a>
+                <a
+                  href="#"
+                  className="block px-6 py-4 text-gray-800 hover:bg-gray-100"
+                >
+                  1.5 Hour Session
+                </a>
+                <a
+                  href="#"
+                  className="block px-6 py-4 text-gray-800 hover:bg-gray-100"
+                >
+                  2 Hour Session
+                </a>
+              </div>
+            </details>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* About */}
+      <section className="py-20 px-6">
+        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 className="text-3xl font-bold mb-4">About Your Coach</h2>
+            <p className="text-lg text-gray-700">
+              Hi, I’m Shawn — a dedicated pickleball coach focused on helping players
+              improve strategy, consistency, and confidence on the court. Whether
+              you’re new to the game or competing in tournaments, my goal is to help
+              you level up efficiently and have fun doing it.
+            </p>
+          </div>
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-8">
+              <ul className="space-y-4 text-lg">
+                <li>🏓 Beginner to Advanced Coaching</li>
+                <li>📍 On‑court & clinic sessions</li>
+                <li>🎯 Strategy, drills, and match play</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="bg-white py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12">Coaching Services</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[{
+                title: "Private Lessons",
+                desc: "One-on-one coaching tailored to your goals.",
+              },{
+                title: "Group Lessons",
+                desc: "Train with friends while sharpening fundamentals.",
+              },{
+                title: "Drill Sessions",
+                desc: "High-rep drills to build muscle memory and consistency.",
+              },].map((s) => (
+              <Card key={s.title} className="rounded-2xl shadow-sm">
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-semibold mb-2">{s.title}</h3>
+                  <p className="text-gray-600">{s.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="bg-gray-50 py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-4">Lesson Pricing</h2>
+          <p className="text-center text-gray-600 mb-4">
+            Lesson durations available: 1 hour, 1.5 hours, or 2 hours
+          </p>
+          <p className="text-center text-gray-600 mb-12">
+            Longer sessions allow for more drilling, strategy, and match play.
+          </p>
+
+          <div className="grid md:grid-cols-4 gap-8 mb-16">
+            {[{
+                title: "1 Person",
+                price: "$100",
+                sub: "$100 per person",
+              },{
+                title: "2 People",
+                price: "$136",
+                sub: "$68 per person",
+              },{
+                title: "3 People",
+                price: "$168",
+                sub: "$56 per person",
+              },{
+                title: "4 People",
+                price: "$200",
+                sub: "$50 per person",
+              },].map((p) => (
+              <Card key={p.title} className="rounded-2xl shadow-md">
+                <CardContent className="p-8 text-center">
+                  <h3 className="text-xl font-semibold mb-2">{p.title}</h3>
+                  <div className="text-4xl font-bold mb-2">{p.price}</div>
+                  <p className="text-gray-600 mb-4">{p.sub}</p>
+                  <p className="text-sm text-gray-500">Base rate (1 hour)</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="rounded-2xl shadow-sm">
+              <CardContent className="p-8 text-center">
+                <h3 className="text-xl font-semibold mb-2">1 Hour</h3>
+                <p className="text-gray-600">Base rate</p>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-2xl shadow-md border-2 border-green-600">
+              <CardContent className="p-8 text-center">
+                <div className="text-sm font-semibold text-green-600 mb-2">MOST POPULAR</div>
+                <h3 className="text-xl font-semibold mb-2">1.5 Hours</h3>
+                <p className="text-gray-600">1.5× base rate</p>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-2xl shadow-sm">
+              <CardContent className="p-8 text-center">
+                <h3 className="text-xl font-semibold mb-2">2 Hours</h3>
+                <p className="text-gray-600">2× base rate</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-20 text-center">
+            <h3 className="text-2xl font-bold mb-4">Lesson Packages</h3>
+            <p className="text-gray-600 mb-6">Save by committing to your improvement</p>
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card className="rounded-2xl shadow-sm">
+                <CardContent className="p-8">
+                  <h4 className="text-xl font-semibold mb-2">5 Lessons</h4>
+                  <p className="text-gray-600">5% discount</p>
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl shadow-sm">
+                <CardContent className="p-8">
+                  <h4 className="text-xl font-semibold mb-2">10 Lessons</h4>
+                  <p className="text-gray-600">10% discount</p>
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl shadow-sm">
+                <CardContent className="p-8">
+                  <h4 className="text-xl font-semibold mb-2">Custom Package</h4>
+                  <p className="text-gray-600">Ask about team or tournament prep</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-green-600 text-white py-20 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">Ready to Get Better?</h2>
+          <p className="text-xl mb-8">
+            Book your first pickleball lesson today and start seeing results.
+          </p>
+          <Button className="text-lg px-8 py-6 rounded-2xl bg-white text-green-700">
+            Contact Me
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 text-center text-gray-500">
+        © {new Date().getFullYear()} Pickleball Coaching • All Rights Reserved
+      </footer>
+    </div>
+  );
+}
